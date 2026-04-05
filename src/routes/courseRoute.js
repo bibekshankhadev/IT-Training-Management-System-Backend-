@@ -3,7 +3,7 @@ import {
   createCourse,
   deleteCourse,
   getAllCourse,
-  getCourseById,
+  searchCourse,
   updateCourse,
 } from "../controllers/coursesController.js";
 import upload from "../middlewares/upload.js";
@@ -14,6 +14,6 @@ courseRoute.post("/create-course",upload.single("image"), createCourse);
 courseRoute.put("/update-course/:id", updateCourse);
 courseRoute.delete("/delete-course/:id", deleteCourse);
 courseRoute.get("/get-all-course", getAllCourse);
-courseRoute.get("/get-single-course/:id", getCourseById);
+courseRoute.get("/searchCourse", searchCourse);
 
 export default courseRoute;

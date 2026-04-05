@@ -36,6 +36,7 @@ const courseSchema = mongoose.Schema({
     instructorDetails:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
+        required:true
     },
     enrollDeadline:{
         type:Date,
@@ -48,6 +49,9 @@ const courseSchema = mongoose.Schema({
         type:String,
         required:true
     }
+},
+{
+    timestamps:true
 })
 
 const Course = mongoose.model("Course",courseSchema);

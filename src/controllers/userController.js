@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken"
 export const register = async (req, res) => {
   try {
     const { fullName, address, phone, email, password } = req.body;
+    const instructorInfo = JSON.parse(req.body.instructorInfo)
     const image = req.file.filename;
 
 
@@ -34,6 +35,7 @@ export const register = async (req, res) => {
       email,
       password: hashedPassword,
       image,
+      instructorInfo
     });
     await userResponse.save();
     res.status(200).json({
@@ -52,14 +54,6 @@ export const register = async (req, res) => {
 };
 
 export const login = async (req, res) => {
-  //get user data
-  // check for existance
-  // if not exist suggest for register
-  // if exist match password
-  // if password doesnot match show response
-  // if password matched generate token
-  // store token and generate success message
-
   try {
     const {email, password} = req.body;
 
@@ -127,3 +121,33 @@ export const logout = async (req, res) => {
         message:"Logout Successful!"
     })
 };
+
+
+export const getInstructor = async(req,res)=>{
+  try {
+    const instructor = await User.find({role:"instructor"});
+    if(!instructor){
+      res.status(404).json({
+            status:404,
+            success:false,
+            message:"No instructor found",
+            
+        })
+    }
+     res.status(200).json({
+            status:200,
+            success:true,
+            message:"instructor successfully fetched",
+            instructor
+        })
+    
+    
+  } catch (error) {
+    res.status(500).json({
+      status: 500,
+      success: false,
+      message: "Internal Server Error!!",
+      error:error.message
+    });
+  }
+}

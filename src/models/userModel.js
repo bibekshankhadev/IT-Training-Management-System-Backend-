@@ -29,10 +29,43 @@ const userSchema = mongoose.Schema({
         enum:["student","instructor","admin"],
         default:"student"
     },
+    instructorInfo:{
+        tag:{
+            type:String,
+            required: function (){
+                return this.role==="instructor"
+            }
+        },
+        skill:{
+            type:[String],
+            required: function (){
+                return this.role==="instructor"
+            }
+        },
+        bio:{
+            type:String,
+            required: function (){
+                return this.role==="instructor"
+            }
+        },
+        experience:{
+            type:Number,
+            required: function (){
+                return this.role==="instructor"
+            }
+        },
+        certification:{
+            type:[String]
+        }
+        
+    },
     image:{
         type:String,
     }
 
+},
+{
+    timestamps:true
 })
 
 const User = mongoose.model("User", userSchema)
