@@ -3,15 +3,15 @@ import Testimonial from "../models/testimonials.js";
 
 export const createTestimonial = async (req, res) => {
   try {
-    const { rating, comment, commentBy } = req.body;
-    if (!rating || !comment || !commentBy) {
+    const { rating, comment, commentBy, course } = req.body;
+    if (!rating || !comment || !commentBy ||!course) {
       res.status(403).json({
         status: 403,
         success: false,
         message: "All fields are required.",
       });
     }
-    const response = new Testimonial({ rating, comment, commentBy });
+    const response = new Testimonial({ rating, comment, commentBy, course });
     await response.save();
     res.status(200).json({
       status: 200,

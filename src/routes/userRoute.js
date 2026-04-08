@@ -1,6 +1,7 @@
 import express from "express";
 import {
   getInstructor,
+  getInstructorById,
   getMe,
   login,
   logout,
@@ -16,5 +17,6 @@ userRouter.post("/login", login);
 userRouter.get("/getme", authMid, getMe);
 userRouter.get("/logout", authMid, logout);
 userRouter.get("/instructor",  getInstructor);
+userRouter.get("/singleInstructor",  getInstructorById);
 
 export default userRouter;

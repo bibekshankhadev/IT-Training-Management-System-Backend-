@@ -5,7 +5,10 @@ import jwt from "jsonwebtoken"
 export const register = async (req, res) => {
   try {
     const { fullName, address, phone, email, password } = req.body;
-    const instructorInfo = JSON.parse(req.body.instructorInfo)
+    let instructorInfo = null
+    if(req.body.instructorInfo){
+      instructorInfo = JSON.parse(req.body.instructorInfo)
+    }
     const image = req.file.filename;
 
 
@@ -127,7 +130,7 @@ export const getInstructor = async(req,res)=>{
   try {
     const instructor = await User.find({role:"instructor"});
     if(!instructor){
-      res.status(404).json({
+     return res.status(404).json({
             status:404,
             success:false,
             message:"No instructor found",
@@ -142,6 +145,44 @@ export const getInstructor = async(req,res)=>{
         })
     
     
+  } catch (error) {
+    res.status(500).json({
+      status: 500,
+      success: false,
+      message: "Internal Server Error!!",
+      error:error.message
+    });
+  }
+}
+
+export const getInstructorById = async(req,res)=>{
+  try {
+    const id = req.query.id
+    if(!id){
+      return res.status(404).json({
+            status:404,
+            success:false,
+            message:"No instructor found",
+            
+        })
+    }
+    console.log(id);
+    
+    let instructor = await User.findById(id);
+    if(!instructor){
+      return res.status(404).json({
+            status:404,
+            success:false,
+            message:"No instructor found",
+            
+        })
+    }
+    res.status(200).json({
+            status:200,
+            success:true,
+            message:"Instructor successfully fetched",
+            instructor
+        })
   } catch (error) {
     res.status(500).json({
       status: 500,

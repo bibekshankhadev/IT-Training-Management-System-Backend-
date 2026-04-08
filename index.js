@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors"
 import courseRoute from "./src/routes/courseRoute.js";
 import publicRoutes from "./src/routes/publicRoutes.js";
+import paymentRoute from "./src/routes/paymentRoute.js";
 
 dotenv.config();
 
@@ -24,6 +25,7 @@ app.use(cookieParser());
 app.use("/api/user",userRouter);
 app.use("/api/course",courseRoute);
 app.use("/api/public",publicRoutes);
+app.use("/api/payment",paymentRoute)
 //for static files
 app.use('/image',express.static('public/user'))
 
